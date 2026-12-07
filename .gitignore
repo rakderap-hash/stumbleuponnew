@@ -1,8 +1,10 @@
+# crawler working state (rebuilt by the daily action)
+/data/
+.cache/
+.cache_huggingface/
+
 node_modules/
 .DS_Store
 Thumbs.db
 *.log
 .env
-data/
-.cache/
-.cache_huggingface/

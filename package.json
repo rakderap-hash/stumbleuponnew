@@ -9,7 +9,7 @@
     "index": "node scripts/build-index.mjs",
     "serve": "node serve.mjs",
     "dev": "node scripts/dev.mjs",
-    "test": "node scripts/test-taste.mjs && node scripts/test-rank.mjs"
+    "test": "node scripts/test-taste.mjs && node scripts/test-rank.mjs && node scripts/test-publish.mjs"
   },
   "engines": {
     "node": ">=22"
