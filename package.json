@@ -1,0 +1,21 @@
+{
+  "name": "detour",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One button. One small independent site. Twelve, then done.",
+  "scripts": {
+    "crawl": "node scripts/crawl.mjs",
+    "index": "node scripts/build-index.mjs",
+    "serve": "node serve.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node scripts/test-taste.mjs && node scripts/test-rank.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "fast-xml-parser": "^5.2.5"
+  }
+}

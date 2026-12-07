@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>detour — one small site at a time</title>
+<meta name="description" content="One button. One small independent site. Twelve, then done.">
+<meta name="theme-color" content="#8b9c68" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0d08" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page" id="page">
+  <header class="masthead">
+    <a class="wordmark" href="./">detour</a>
+    <p class="issue">No. <span id="count">01</span> / 12</p>
+  </header>
+
+  <main class="main">
+    <p class="meta">
+      <span id="group">science</span>
+      <span class="dash">—</span>
+      <span id="site">quantamagazine.org</span>
+    </p>
+
+    <h1 id="title"><a id="link" href="https://www.quantamagazine.org/">The Best Photos of Mars from NASA’s Pathfinder Mission</a></h1>
+
+    <div class="split" aria-live="polite">
+      <p class="excerpt" id="excerpt">A new look at the images that changed how we see the red planet, and the small team that made them possible.</p>
+
+      <aside class="rail">
+        <div class="votes">
+          <button class="vote" id="down" type="button" aria-label="Less like this"><span aria-hidden="true">−</span> Less like this</button>
+          <button class="vote" id="up" type="button" aria-label="More like this"><span aria-hidden="true">+</span> More like this</button>
+        </div>
+        <a class="read" id="read" href="https://www.quantamagazine.org/" target="_blank" rel="noopener">Open it <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="progress" id="progress" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <p class="hint">Twelve pages, then done.</p>
+    <p class="keys" aria-hidden="true"><kbd>space</kbd> next <kbd>↑</kbd> more <kbd>↓</kbd> less <kbd>o</kbd> open</p>
+    <button class="next" id="next" type="button">Next <span class="key">Space</span></button>
+  </footer>
+  <p class="note" id="note" hidden></p>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
