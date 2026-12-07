@@ -27,6 +27,12 @@ check("pages carry https url", index.pages.every((p) => /^https?:\/\//.test(p.u)
 check("pages carry title", index.pages.every((p) => p.t && p.t.length > 3));
 check("pages carry site", index.pages.every((p) => p.s && p.s.length > 2));
 check("no duplicate ids", new Set(index.pages.map((p) => p.i)).size === index.pages.length);
+const text = index.pages.map((p) => p.t + " " + p.e).join(" ");
+check("no raw html entities", !/&#x?[0-9a-f]+;|&(amp|lt|gt|quot|rsquo|nbsp);/i.test(text));
+check("no leftover tags", !/<[a-z/][^>]*>/i.test(text));
+check("no doubled spaces", index.pages.every((p) => !/  /.test(p.t + p.e)));
+const squash = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+check("excerpts do not repeat the title", !index.pages.some((p) => squash(p.e).startsWith(squash(p.t).slice(0, 24))));
 check("no duplicate urls", new Set(index.pages.map((p) => p.u)).size === index.pages.length);
 
 const html = await fs.readFile(path.join(root, "index.html"), "utf8");

@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { pipeline } from "@huggingface/transformers";
+import { decodeEntities } from "./entities.mjs";
 
 const SRC = "data/pages.json";
 const OUT = "public/data/index.json";
@@ -26,6 +27,12 @@ function quantize(vector) {
 }
 
 const raw = JSON.parse(await fs.readFile(SRC, "utf8"));
+
+// older crawls left raw entities in titles and excerpts: repair on the way in
+for (const page of raw.pages) {
+  page.title = decodeEntities(page.title || "");
+  page.excerpt = decodeEntities(page.excerpt || "");
+}
 const seen = new Set();
 const source = [];
 

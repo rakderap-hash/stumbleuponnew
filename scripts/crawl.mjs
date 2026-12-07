@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { XMLParser } from "fast-xml-parser";
+import { decodeEntities } from "./entities.mjs";
 
 const FEEDS = [
   ["https://simonwillison.net/atom/everything/", "tech"],
@@ -47,16 +48,10 @@ function text(value) {
 }
 
 function clean(html) {
-  return text(html)
+  return decodeEntities(text(html))
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -118,20 +113,38 @@ async function fetchFeed(url) {
   }
 }
 
+// index-based so the walk below can step through both strings character by character
+const flat = (ch) => (/[a-z0-9]/i.test(ch) ? ch.toLowerCase() : "");
+
+function stripLeadingTitle(title, excerpt) {
+  if (!title || !excerpt) return excerpt;
+  let head = 0;
+  let body = 0;
+  while (head < title.length && body < excerpt.length) {
+    while (head < title.length && flat(title[head]) === "") head++;
+    while (body < excerpt.length && flat(excerpt[body]) === "") body++;
+    if (head >= title.length || body >= excerpt.length) break;
+    if (flat(title[head]) !== flat(excerpt[body])) return excerpt;
+    head++;
+    body++;
+  }
+  if (head < title.length) return excerpt;
+  return excerpt.slice(body).replace(/^[\s:–—,.!?'"’“”]+/, "").trim();
+}
+
 function parseFeed(xml) {
   const doc = parser.parse(xml);
   const channel = doc.rss?.channel || doc.feed || doc["rdf:RDF"]?.channel;
   if (!channel) throw new Error("not RSS or Atom");
   let items = channel.item || channel.entry || doc["rdf:RDF"]?.item || [];
   if (!Array.isArray(items)) items = items ? [items] : [];
-  return items.map((item) => ({
-    title: clean(item.title),
-    url: canonical(linkOf(item)),
-    date: dateOf(item),
-    excerpt: clean(
-      text(item["content:encoded"] || item.content || item.description || item.summary)
-    ).slice(0, 320)
-  })).filter((p) => p.title && p.url);
+  return items.map((item) => {
+    const title = clean(item.title);
+    let excerpt = clean(text(item["content:encoded"] || item.content || item.description || item.summary));
+    // many feeds start the body with the headline again: drop it so the card is not the title twice
+    excerpt = stripLeadingTitle(title, excerpt);
+    return { title, url: canonical(linkOf(item)), date: dateOf(item), excerpt: excerpt.slice(0, 320) };
+  }).filter((p) => p.title && p.url);
 }
 
 async function crawl([url, group], seen) {
