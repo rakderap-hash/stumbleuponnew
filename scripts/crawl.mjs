@@ -186,3 +186,13 @@ const failed = results.filter((r) => !r.ok);
 console.log(`feeds ok: ${results.length - failed.length}/${FEEDS.length}`);
 console.log(`pages: ${pages.length}`);
 for (const f of failed) console.log(`FAIL ${f.url} :: ${f.error}`);
+
+// a dead network is not a crawler bug, but a mostly dead one means the stack is stale
+if (process.env.CRAWL_STRICT === "1" && failed.length > FEEDS.length / 2) {
+  console.error("more than half the feeds failed, refusing to publish");
+  process.exit(1);
+}
+if (pages.length === 0 && process.env.CRAWL_STRICT === "1") {
+  console.error("no pages at all, refusing to publish");
+  process.exit(1);
+}

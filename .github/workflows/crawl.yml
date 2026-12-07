@@ -1,0 +1,55 @@
+name: Crawl
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: cache the embedding model
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: minilm-q8-v1
+
+      - run: npm ci
+
+      - name: crawl the feeds
+        env:
+          CRAWL_STRICT: "1"
+          TRANSFORMERS_CACHE: .cache
+        run: |
+          node scripts/crawl.mjs
+          node scripts/build-index.mjs
+
+      - name: sanity check the index
+        run: node scripts/test-publish.mjs
+
+      - name: commit if anything changed
+        run: |
+          git config user.name "detour crawler"
+          git config user.email "crawler@users.noreply.github.com"
+          git add public/data/index.json
+          if git diff --cached --quiet; then
+            echo "index unchanged, nothing to publish"
+            exit 0
+          fi
+          git commit -m "crawl: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
