@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>detour</title>
+<style>
+  html { background: #8b9c68; color: #0e110c; }
+  body { margin: 0; width: 280px; padding: 20px; }
+  h1 { margin: 0 0 2px; font: 400 26px/1 ui-serif, Georgia, serif; letter-spacing: -0.02em; }
+  p { margin: 0; font: 400 12px/1.4 ui-sans-serif, system-ui, sans-serif; color: #36402c; }
+  a { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 18px; padding: 14px 0; border-top: 1px solid #74875a; border-bottom: 1px solid #74875a;
+      color: inherit; text-decoration: none; font: 400 14px/1 ui-sans-serif, system-ui, sans-serif; }
+  a:hover, a:focus-visible { color: #742d1a; }
+  a span { color: #5c674c; }
+  footer { margin-top: 14px; font: 400 11px/1.4 ui-sans-serif, system-ui, sans-serif; color: #5c674c; }
+  @media (prefers-color-scheme: dark) {
+    html { background: #0a0d08; color: #e8ecdf; }
+    p { color: #9ca492; }
+    a { border-color: #242a1d; }
+    a:hover, a:focus-visible { color: #d3734f; }
+    footer, a span { color: #686f5e; }
+  }
+</style>
+</head>
+<body>
+<h1>detour</h1>
+<p>One button. Twelve pages, then done.</p>
+<a id="go" href="https://rakderap-hash.github.io/stumbleuponnew/?go">Go somewhere <span>↗</span></a>
+<footer>no account, no feed, no tracking</footer>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -45,6 +45,12 @@ $0. Static files, a free public repo, two scheduled workflows inside the free Ac
 
 Twenty hand-picked tech, science, culture and ideas blogs. To add one, append to `FEEDS` in `scripts/crawl.mjs` and rerun the crawl.
 
+## Extension (optional)
+
+`extension/` is a tiny Manifest V3 popup: one click in the toolbar opens a random unseen page. Load it unpacked, see [`extension/README.md`](extension/README.md).
+
+Add `?go` to the site URL and the page redirects straight to the next pick.
+
 ## Keys
 
 `space` / `→` next, `↑` more like this, `↓` less, `o` open in a new tab.

@@ -44,6 +44,12 @@ const app = await fs.readFile(path.join(root, "app.js"), "utf8");
 check("app fetches relative index", app.includes('fetch("data/index.json"'));
 check("app has no absolute paths", !app.includes('"/data/'));
 check("session length is 12", app.includes("const SESSION = 12"));
+check("app supports one-click mode", app.includes('has("go")'));
+
+const manifest = JSON.parse(await fs.readFile("extension/manifest.json", "utf8"));
+check("extension is manifest v3", manifest.manifest_version === 3);
+check("extension needs no permissions", (manifest.permissions || []).length === 0);
+check("extension popup links to ?go", (await fs.readFile("extension/popup.html", "utf8")).includes("?go"));
 
 console.log(failures ? "\n" + failures + " check(s) failed" : "\nall checks passed");
 process.exit(failures ? 1 : 0);

@@ -128,6 +128,10 @@ function vote(direction) {
   $("down").setAttribute("aria-pressed", String(direction < 0));
 }
 
+// ?go opens the first page straight away instead of showing the card,
+// so a bookmark or an extension click lands on an actual site in one tap.
+const GO = new URLSearchParams(location.search).has("go");
+
 async function boot() {
   try {
     const res = await fetch("data/index.json", { cache: "no-cache" });
@@ -149,7 +153,12 @@ async function boot() {
 
     state.tone = corpusTone(state.pages.map((page) => page.vec)) || new Float32Array(state.dims);
 
-    render(nextPick());
+    const pick = nextPick();
+    if (GO && pick) {
+      location.replace(pick.page.u);
+      return;
+    }
+    render(pick);
   } catch (error) {
     $("page").classList.add("dead");
     $("link").textContent = "Nothing to read yet.";
